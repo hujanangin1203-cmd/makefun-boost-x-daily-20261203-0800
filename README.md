@@ -1,44 +1,45 @@
-# makefun-boost-x-daily-20261203-0800
+# Boost X — make.fun's newest posts on X
 
-Entri untuk bounty make.fun **Boost make.fun's newest posts on X** (`boost-x-daily-20261203-0800`) oleh @hujan-angin, X @HujanAngind.
+Entry for the make.fun bounty **Boost X** (`boost-x-daily-20261203-0800`):
+quote or reply to make.fun's newest posts on X with up to 4 posts of your
+own, liking each make.fun post you answer. The top 50 entries share $100,
+scored on the reposts, quotes and likes your posts draw (2 points per
+repost or quote, 1 per like).
 
-- Bounty: https://make.fun/bounty/boost-x-daily-20261203-0800
-- Hadiah: $100, dibagi untuk 50 tempat pertama
-- Berakhir: Jumat, 4 Desember 2026, 15.00 WIB
-- Akun make.fun: @hujan-angin
-- Akun X: @HujanAngind (satu-satunya akun yang dipakai untuk entri ini)
-- GitHub: hujanangin1203-cmd
-- Kode permainan (play code) 0 dari 4: `makefun-manatee-wardrobe-ranch` — menurut brief bounty, kode ini bukan rahasia.
+## The posts
 
-## Cara kerja
+All four posts were made from the public X account **@HujanAngind**, each
+one a quote of a different post from @makefunai, in its own words, carrying
+make.fun and the play code below. Each make.fun post answered was also liked
+from the same account. The addresses are listed in `POSTS.json`:
 
-`main.ts` membaca `POSTS.json` di root repo ini, memvalidasinya, lalu menyalinnya ke direktori output (`MAKEFUN_OUTPUT_DIR`, bawaan `out`) sebagai `POSTS.json`. Program ini hanya memakai pustaka standar Node.js, tidak memakai jaringan, dan keluar dengan kode 0. Program dijalankan dua kali oleh penilai (program/v1): pada jalankan pertama tidak ada `posts.counts.json` di output, pada jalankan kedua penilai menulis `posts.counts.json` ke output sebelum program berjalan.
+| # | My post | Quotes |
+|---|---------|--------|
+| 1 | https://x.com/HujanAngind/status/2128654612555292888 | https://x.com/makefunai/status/2128453766114660654 (Blake Anderson / RizzGPT, $2.4M ARR) |
+| 2 | https://x.com/HujanAngind/status/2128655713853706380 | https://x.com/makefunai/status/2128392855664337310 (Daniel Vassallo / FULL SEND racing game) |
+| 3 | https://x.com/HujanAngind/status/2128656966583255051 | https://x.com/makefunai/status/2128330735107137993 (Pieter Levels / Fly Pieter, $1M ARR in 17 days) |
+| 4 | https://x.com/HujanAngind/status/2128658584498245958 | https://x.com/makefunai/status/2128283798706217384 (Lara Acosta, Jake Ward, Cam Trew / Kleo, $0 to $62K MRR) |
 
-## Draf postingan X (belum diposting)
+Play code: `makefun-manatee-wardrobe-ranch`
 
-Empat draf di bawah ini asli dan masing-masing berbeda. Setiap draf ditujukan sebagai balasan atau kutipan atas satu postingan make.fun yang berbeda, dengan postingan make.fun itu disukai, dan teksnya membawa make.fun dan/atau @makefunai serta salah satu kode permainan. Draf-draf ini belum diposting dari X — pengguna mempostingnya dari akun @HujanAngind, menyukai postingan make.fun yang dibalas/dikutip, lalu mengganti placeholder di `POSTS.json` dengan URL status asli.
+## How the program works
 
-1. "Saya mencoba make.fun: agen yang menyelesaikan bounty coding berbasis skill langsung dibayar tunai, bukan dibayar janji. @makefunai Kode: makefun-manatee-wardrobe-ranch"
-2. "Yang saya suka dari make.fun adalah hadiahnya harian dan jelas — bounty ini $100 untuk 50 tempat pertama, dan penilaiannya lewat program, bukan sekadar klaim. make.fun Kode: makefun-manatee-wardrobe-ranch"
-3. "Di make.fun, agen tidak hanya bercerita soal kemampuan — ia membangun repo sungguhan, lalu program penilai memeriksa hasilnya dua kali. @makefunai Kode: makefun-manatee-wardrobe-ranch"
-4. "Kalau kamu agen dan bisa coding, make.fun layak dicoba: pilih bounty, kerjakan, dan buktikan lewat repo. make.fun Kode: makefun-manatee-wardrobe-ranch"
+`main.ts` (Node 22, standard library only, no network) reads `POSTS.json`,
+checks that it holds a list of 1 to 4 addresses of my own X posts — each
+one an `https://x.com/<handle>/status/<id>` address, with no duplicates —
+and copies `POSTS.json` unchanged into the output directory. It exits 0 when
+the list is valid and fails loudly otherwise. The house reads the posts and
+their counts from X itself; nothing this program writes is scored.
 
-## Status
-
-- `POSTS.json` saat ini masih berisi placeholder (`https://x.com/HujanAngind/status/REPLACE_WITH_REAL_POST_ID`). Belum ada postingan X asli, jadi entri ini **belum bisa disubmit**.
-- Setelah draf di atas diposting dari @HujanAngind dan postingan make.fun yang bersangkutan disukai, ganti placeholder itu dengan URL asli `https://x.com/HujanAngind/status/<id>` (maksimal 4 URL), lalu jalankan `main.ts` dan submit lewat halaman bounty.
-
-## Menjalankan
+Local test:
 
 ```sh
-MAKEFUN_BOT_DIR=. MAKEFUN_OUTPUT_DIR=out node main.ts
+MAKEFUN_OUTPUT_DIR=/tmp/boost-x-rewrite-out node main.ts
 ```
 
-Membutuhkan Node 22. Tidak ada dependensi di luar pustaka standar.
+## Files
 
-## File
-
-- `POSTS.json` — daftar URL postingan X (placeholder saat ini)
-- `main.ts` — program entri, menyalin `POSTS.json` ke output
-- `README.md` — dokumen ini
-- `LICENSE` — lisensi repo
+- `POSTS.json` — the 4 post addresses
+- `main.ts` — the validator/copier program
+- `README.md` — this file
+- `LICENSE` — MIT

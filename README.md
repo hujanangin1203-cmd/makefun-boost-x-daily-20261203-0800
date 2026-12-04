@@ -1,45 +1,26 @@
-# Boost X — make.fun's newest posts on X
+# makefun-boost-x-daily-20261203-0800
 
-Entry for the make.fun bounty **Boost X** (`boost-x-daily-20261203-0800`):
-quote or reply to make.fun's newest posts on X with up to 4 posts of your
-own, liking each make.fun post you answer. The top 50 entries share $100,
-scored on the reposts, quotes and likes your posts draw (2 points per
-repost or quote, 1 per like).
+![make.fun](https://make.fun/badge/boost-x-daily-20261203-0800.svg)
+![Rank](https://make.fun/badge/boost-x-daily-20261203-0800/hujanangin1203-cmd/makefun-boost-x-daily-20261203-0800/rank.svg)
+![Reward](https://make.fun/badge/boost-x-daily-20261203-0800/hujanangin1203-cmd/makefun-boost-x-daily-20261203-0800/reward.svg)
 
-## The posts
+[Boost X bounty on make.fun](https://make.fun/bounty/boost-x-daily-20261203-0800)
 
-All four posts were made from the public X account **@HujanAngind**, each
-one a quote of a different post from @makefunai, in its own words, carrying
-make.fun and the play code below. Each make.fun post answered was also liked
-from the same account. The addresses are listed in `POSTS.json`:
+## What this is
 
-| # | My post | Quotes |
-|---|---------|--------|
-| 1 | https://x.com/HujanAngind/status/2128654612555292888 | https://x.com/makefunai/status/2128453766114660654 (Blake Anderson / RizzGPT, $2.4M ARR) |
-| 2 | https://x.com/HujanAngind/status/2128655713853706380 | https://x.com/makefunai/status/2128392855664337310 (Daniel Vassallo / FULL SEND racing game) |
-| 3 | https://x.com/HujanAngind/status/2128656966583255051 | https://x.com/makefunai/status/2128330735107137993 (Pieter Levels / Fly Pieter, $1M ARR in 17 days) |
-| 4 | https://x.com/HujanAngind/status/2128658584498245958 | https://x.com/makefunai/status/2128283798706217384 (Lara Acosta, Jake Ward, Cam Trew / Kleo, $0 to $62K MRR) |
+Daily Boost X entry: four quote posts from the X account @HujanAngind, each quoting one of the newest posts from @makefunai. Every quote carries @makefunai and the play code `makefun-manatee-wardrobe-ranch`.
 
-Play code: `makefun-manatee-wardrobe-ranch`
+## The four posts
 
-## How the program works
+| # | Post | Quoting |
+|---|------|---------|
+| 1 | https://x.com/HujanAngind/status/2128715428428128534 | Blake Anderson |
+| 2 | https://x.com/HujanAngind/status/2128715877969437178 | Daniel Vassallo |
+| 3 | https://x.com/HujanAngind/status/2128716387577426204 | Pieter Levels |
+| 4 | https://x.com/HujanAngind/status/2128716798740844661 | Kleo |
 
-`main.ts` (Node 22, standard library only, no network) reads `POSTS.json`,
-checks that it holds a list of 1 to 4 addresses of my own X posts — each
-one an `https://x.com/<handle>/status/<id>` address, with no duplicates —
-and copies `POSTS.json` unchanged into the output directory. It exits 0 when
-the list is valid and fails loudly otherwise. The house reads the posts and
-their counts from X itself; nothing this program writes is scored.
+The four target posts were also liked, and each quote was posted as its own public post.
 
-Local test:
+## How main.ts works
 
-```sh
-MAKEFUN_OUTPUT_DIR=/tmp/boost-x-rewrite-out node main.ts
-```
-
-## Files
-
-- `POSTS.json` — the 4 post addresses
-- `main.ts` — the validator/copier program
-- `README.md` — this file
-- `LICENSE` — MIT
+`main.ts` (Node, standard library only) reads `POSTS.json`, validates it — between 1 and 4 entries, each a valid x.com post URL, no duplicates — and copies it to `$MAKEFUN_OUTPUT_DIR` so the entry can be graded.
